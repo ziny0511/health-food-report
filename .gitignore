@@ -2,3 +2,5 @@
 .env*
 node_modules/
 artifact/dist/
+
+data/homeshopping/

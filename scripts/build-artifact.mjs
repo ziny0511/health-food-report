@@ -34,6 +34,8 @@ const latestFile = (prefix) => {
 };
 const trend = existsSync(join(dataDir, "trend-latest.json")) ? JSON.parse(read("data/trend-latest.json")) : null;
 const deep = latestFile("deep-dive-");
+// 홈쇼핑 편성: 엑셀에서 만든 데이터가 이 PC에 있을 때만 넣는다(원본 엑셀은 저장소에 올리지 않는다)
+const shopping = existsSync(join(dataDir, "homeshopping", "page-data.json")) ? JSON.parse(read("data/homeshopping/page-data.json")) : null;
 
 const builtAt = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace("T", " ") + " KST";
 const out = read("artifact/template.html")
@@ -41,6 +43,7 @@ const out = read("artifact/template.html")
   .replace("__REPORTS__", () => embed(reports))
   .replace("__TREND__", () => embed(trend))
   .replace("__DEEP__", () => embed(deep))
+  .replace("__SHOPPING__", () => embed(shopping))
   .replace("__META__", () => embed({ builtAt }));
 
 mkdirSync(join(ROOT, "artifact", "dist"), { recursive: true });
@@ -62,3 +65,10 @@ ${out}
 const standaloneDest = join(ROOT, "artifact", "dist", `health-food-weekly-${weeks[0]?.id ?? "latest"}.html`);
 writeFileSync(standaloneDest, standalone);
 console.log(`built ${standaloneDest} (standalone)`);
+
+// GitHub Pages 용 홈쇼핑 페이지. 검색엔진에는 나오지 않게 한다
+if (shopping) {
+  const page = readFileSync(join(ROOT, "artifact", "dist", `health-food-weekly-${Object.keys(reports).sort().pop()}.html`), "utf8");
+  writeFileSync(join(ROOT, "homeshopping.html"), page.replace("<title>", '<meta name="robots" content="noindex,nofollow">\n<title>'));
+  console.log("built homeshopping.html (GitHub Pages)");
+}

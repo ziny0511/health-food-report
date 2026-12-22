@@ -1,5 +1,5 @@
 <title>건기식 위클리</title>
-<meta name="claude:search" content="한국 건강기능식품 신제품과 규제, 검색 트렌드를 주차별로 정리한 주간 리포트 모음입니다. 주차를 골라 신제품 표, 카테고리별 검색 지표 막대, 규제 이슈와 체크리스트를 봅니다. 건기식 뉴스레터, 시장 동향 대시보드 형식입니다.">
+<meta name="claude:search" content="한국 건강기능식품 신제품과 규제, 검색 트렌드를 주차별로 정리한 주간 리포트 모음입니다. 주차를 골라 신제품 표, 카테고리별 검색 지표 막대, 규제 이슈와 체크리스트를 봅니다. 홈쇼핑 건강식품의 예정·지난 방송도 상품명, 브랜드, 판매처, 성분으로 찾습니다. 건기식 뉴스레터, 시장 동향 대시보드 형식입니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="한국 건강기능식품 신제품·규제·검색 트렌드 주간 리포트">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -175,6 +175,82 @@ details summary{cursor:pointer;color:var(--ink-2);font-size:14px;margin-bottom:1
 .caveat{font-size:13px;color:var(--ink-3);padding-left:18px;margin:4px 0 0}
 .tip{position:fixed;z-index:20;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.5;box-shadow:0 4px 16px rgba(0,0,0,.12);opacity:0;min-width:120px;left:0;top:0}
 .tip .k{color:var(--ink-3)}
+/* ---- 홈쇼핑 ---- */
+#view-shopping{max-width:1280px}
+.hs-hero{padding-block:36px 16px}
+.hs-tabs{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px;border-bottom:1px solid var(--line)}
+.hs-tabs button{font:inherit;font-weight:600;color:var(--ink-2);background:none;border:0;border-bottom:3px solid transparent;padding:10px 2px;cursor:pointer}
+.hs-tabs button.on{color:var(--ink);border-color:var(--accent)} .hs-tabs b{font-weight:500;font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.hs-filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.hs-filters label{font-size:13px;color:var(--ink-2);min-width:0}
+.hs-filters input,.hs-filters select{display:block;width:100%;height:44px;margin-top:4px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.hs-filters select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hs-filters .q{grid-column:span 2}
+.hs-count{font-size:14px;color:var(--ink-2);margin:16px 0 8px}
+.hs-tbl table{min-width:900px} .hs-tbl .nm{font-weight:600;min-width:220px} .hs-tbl .ig{min-width:130px}
+.hs-tbl .t,.hs-tbl .pr{white-space:nowrap;font-variant-numeric:tabular-nums} .hs-tbl .pr{text-align:right} .hs-tbl .br{min-width:84px}
+.hs-tbl .d td{background:var(--surface-2);font-weight:700;font-size:14px;padding-block:8px}
+#view-shopping{--hs-live:#257de0;--hs-tc:#f47230}
+.hs-seg{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;margin-top:4px}
+.hs-seg>div>span,.hs-seg label{display:block;font-size:13px;color:var(--ink-2)}
+.hs-seg .g{display:inline-flex;margin-top:4px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.hs-seg .g button{font:inherit;font-size:15px;height:42px;padding:0 14px;border:0;border-right:1px solid var(--line);background:none;color:var(--ink-2);cursor:pointer}
+.hs-seg .g button:last-child{border-right:0} .hs-seg .g button.on{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.hs-seg button:focus-visible,.hs-heat button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.hs-seg select{display:block;height:44px;margin-top:4px;padding:0 10px;font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.hs-rng{margin-top:16px;padding:14px 18px 10px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.hs-rng .top{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end} .hs-rng label{font-size:13px;color:var(--ink-2)} .hs-rng .top>span{padding-bottom:10px} .hs-rng .top>b{padding-bottom:10px;font-size:14px;min-width:52px}
+.hs-rng input[type=date]{display:block;height:42px;margin-top:4px;padding:0 10px;font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.hs-rng .g{display:inline-flex;margin-left:auto;border:1px solid var(--line);border-radius:10px;overflow:hidden} .hs-rng .g button{font:inherit;font-size:14px;height:42px;padding:0 12px;border:0;border-right:1px solid var(--line);background:none;color:var(--ink-2);cursor:pointer;white-space:nowrap} .hs-rng .g button:last-child{border:0} .hs-rng .g button.on{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.hs-rng .bar{position:relative;height:44px;margin-top:22px} .hs-rng .tr,.hs-rng .fl{position:absolute;top:18px;height:8px;border-radius:4px} .hs-rng .tr{left:0;right:0;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
+.hs-rng .fl{background:var(--accent);cursor:grab;touch-action:none} .hs-rng .fl::after{content:"";position:absolute;inset:-14px 0} .hs-rng .fl:active{cursor:grabbing}
+.hs-rng .td{position:absolute;top:8px;height:28px;border-left:1px dashed var(--ink-3);pointer-events:none} .hs-rng .td span{position:absolute;top:-17px;left:0;transform:translateX(-50%);font-size:11px;color:var(--ink-3);white-space:nowrap}
+.hs-rng input[type=range]{position:absolute;left:-12px;width:calc(100% + 24px);top:0;height:44px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.hs-rng input[type=range]::-webkit-slider-runnable-track{background:none;height:44px} .hs-rng input[type=range]::-moz-range-track{background:none}
+.hs-rng input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:24px;height:24px;margin-top:10px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);cursor:ew-resize;box-sizing:border-box}
+.hs-rng input[type=range]::-moz-range-thumb{pointer-events:auto;width:24px;height:24px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);cursor:ew-resize;box-sizing:border-box}
+.hs-rng input[type=range]:focus{outline:none} .hs-rng input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid var(--accent);outline-offset:2px}
+.hs-rng .tk{position:relative;height:18px;font-size:11px;color:var(--ink-3)} .hs-rng .tk span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.hs-cols.d{gap:1px} .hs-xl.d{gap:1px}
+.hs-h{font-size:19px;margin:28px 0 4px} .hs-sub{font-size:14px;color:var(--ink-2);margin:0 0 12px}
+.hs-heat{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.hs-heat table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.hs-heat th,.hs-heat td{padding:7px 8px;border-bottom:1px solid var(--grid);text-align:center;white-space:nowrap}
+.hs-heat th{font-size:13px;font-weight:600;color:var(--ink-2);background:var(--surface-2)} .hs-heat .f{border-left:1px dashed var(--ref)}
+.hs-heat .n{position:sticky;left:0;z-index:1;text-align:left;background:var(--surface);min-width:150px} .hs-heat th.n{background:var(--surface-2)}
+.hs-heat .n button{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;padding:4px 0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.hs-ord{margin:0 0 10px;align-items:flex-end} .hs-ord>span{font-size:13px;color:var(--ink-3);padding-bottom:11px}
+.hs-heat thead th{vertical-align:middle;padding-block:4px} .hs-heat th button{font:inherit;color:inherit;background:none;border:0;padding:6px 2px;cursor:pointer;white-space:nowrap} .hs-heat th button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.hs-heat th.o{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--accent)} .hs-heat td.o{font-weight:700;box-shadow:inset 1px 0 0 var(--accent),inset -1px 0 0 var(--accent)}
+.hs-heat tr.on .n{background:var(--accent-soft)} .hs-heat td{vertical-align:middle} .hs-heat .s{text-align:left;color:var(--ink-2);font-size:12px;line-height:1.35;padding-block:4px} .hs-heat .z{color:var(--ink-3)}
+.hs-heat td.h{padding:0;height:1px} .hs-heat td.h button{display:block;width:100%;height:100%;min-height:34px;font:inherit;color:inherit;background:none;border:0;padding:7px 8px;cursor:pointer} .hs-heat td.h button:hover{text-decoration:underline;text-underline-offset:4px} .hs-heat td.h.c{box-shadow:inset 0 0 0 2px var(--ink);font-weight:700}
+#vD{scroll-margin-top:calc(var(--hdr) + 16px)} .hs-day{margin:0 0 16px} .hs-day .c i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px} .hs-day em{font-style:normal;font-size:12px;color:var(--ink-2);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-left:6px} #vDP{position:relative;scroll-margin-top:calc(var(--hdr) + 16px)} #vDP:focus{outline:none} #vDP h4{padding-right:70px} #vAll{position:absolute;top:14px;right:16px;font-size:13px;padding:4px 12px}
+a.pl{color:inherit;text-decoration:underline;text-decoration-color:var(--ref);text-underline-offset:3px} a.pl:hover{color:var(--accent);text-decoration-color:currentColor}
+.hs-day summary{cursor:pointer;font-size:15px;font-weight:700} .hs-day[open] summary{margin-bottom:10px}
+.hs-cols.p>div:not(.sel) i{opacity:.35} .hs-cols>div:has(i){cursor:pointer} .hs-cols>.sel{font-weight:700;color:var(--ink)}
+.hs-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px} .hs-two .card{min-width:0} .hs-two h4{margin:0 0 10px;font-size:15px}
+.hs-leg{display:flex;gap:14px;font-size:13px;color:var(--ink-2);margin-bottom:10px} .hs-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.hs-pr{margin-top:16px} .hs-pr h4{margin:0 0 2px;font-size:15px} .hs-pr p{margin:0 0 10px;font-size:13px;color:var(--ink-2)}
+.hs-pr table{width:100%;border-collapse:collapse;font-size:14px} .hs-pr th{font-size:13px;font-weight:600;color:var(--ink-2);text-align:left}
+.hs-pr th,.hs-pr td{padding:8px 10px 8px 0;border-bottom:1px solid var(--grid);vertical-align:top} .hs-pr .b{font-weight:600;min-width:84px} .hs-pr .c{white-space:nowrap;font-variant-numeric:tabular-nums}
+.hs-pr td.m{color:var(--ink-2);font-size:13px} .hs-pr .hs-more{margin:12px 0 0}
+.hs-cols{display:flex;align-items:flex-end;gap:3px;height:230px;border-bottom:1px solid var(--axis)}
+.hs-cols>div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;color:var(--ink-2)}
+.hs-cols i{display:block;width:100%;max-width:44px} .hs-cols i.t{border-radius:4px 4px 0 0} .hs-cols i+i{margin-top:2px}
+.hs-xl{display:flex;gap:3px;font-size:11px;color:var(--ink-3);margin-top:4px} .hs-xl span{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:visible}
+.hs-bar{display:grid;grid-template-columns:132px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:13px;padding:3px 0} .hs-bar i{display:block;height:14px;border-radius:0 4px 4px 0;min-width:2px} .hs-bar b{font-variant-numeric:tabular-nums}
+@media (max-width:760px){.hs-rng .g{margin-left:0;width:100%} .hs-rng .g button{flex:1;padding:0 4px;font-size:13px} .hs-rng label{flex:1} .hs-rng input[type=date]{width:100%;min-width:0;padding:0 6px;font-size:15px;box-sizing:border-box} .hs-rng .top>span{display:none} .hs-pr table,.hs-pr tbody,.hs-pr tr,.hs-pr td{display:block} .hs-pr thead{display:none} .hs-pr tr{padding:10px 0;border-bottom:1px solid var(--grid)} .hs-pr td{border:0;padding:1px 0} .hs-two{grid-template-columns:minmax(0,1fr)} .hs-heat .n{min-width:112px;max-width:132px;white-space:normal} .hs-heat .n button{overflow-wrap:anywhere}}
+.hs-more{text-align:center;margin:16px 0} .hs-more .pill{padding:10px 22px;font-size:14px}
+@media (max-width:720px){
+  .brand{font-size:15px} .navr{gap:4px} .navr .pill{padding:4px 8px!important;font-size:12px}
+  .hs-tbl{border:0;background:none;box-shadow:none;overflow:visible} .hs-tbl table{min-width:0;display:block} .hs-tbl thead{display:none} .hs-tbl tbody{display:block}
+  .hs-tbl tr{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+  .hs-tbl td{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;border:0;padding:2px 0;text-align:left!important;white-space:normal!important;min-width:0!important}
+  .hs-tbl td::before{content:attr(data-l);color:var(--ink-3);font-weight:400;font-size:13px}
+  .hs-tbl td.nm{display:block;font-size:15px;margin-bottom:4px} .hs-tbl td.nm::before,.hs-tbl .d td::before{content:none}
+  .hs-tbl tr.d{background:none;border:0;padding:10px 2px 4px;margin:0} .hs-tbl .d td{display:block;background:none}
+  .hs-tbl td:empty{display:none}
+}
 @media (max-width:720px){
   .kpis{grid-template-columns:repeat(2,1fr)} .cats{grid-template-columns:1fr}
   .div-row,.div-axis{--lw:64px} .navr .pill{padding:4px 10px}
@@ -187,6 +263,7 @@ details summary{cursor:pointer;color:var(--ink-2);font-size:14px;margin-bottom:1
   <nav class="navr" aria-label="화면 전환">
     <button class="pill" type="button" data-go="archive" id="nav-archive">주간 리포트</button>
     <button class="pill" type="button" data-go="trends" id="nav-trends">검색 트렌드</button>
+    <button class="pill" type="button" data-go="shopping" id="nav-shopping" hidden>홈쇼핑</button>
   </nav>
 </div></header>
 
@@ -243,6 +320,46 @@ details summary{cursor:pointer;color:var(--ink-2);font-size:14px;margin-bottom:1
   </section>
 </div>
 
+<!-- 4. 홈쇼핑 편성 (data/homeshopping/page-data.json, 비공개 데이터) -->
+<div class="view wrap" id="view-shopping" hidden>
+  <div class="hero hs-hero">
+    <h1>홈쇼핑 건강식품 방송</h1>
+    <p class="lead" id="hsLead"></p>
+    <div class="hs-tabs" id="hsTabs" role="group" aria-label="보기 선택">
+      <button type="button" data-tab="viz">성분 분석</button>
+      <button type="button" data-tab="next">예정 방송 <b></b></button>
+      <button type="button" data-tab="past">지난 방송 <b></b></button>
+      <button type="button" data-tab="prod">상품별 누적 <b></b></button>
+    </div>
+  </div>
+  <div id="hsViz">
+    <div class="hs-seg" id="vSeg"></div>
+    <div class="hs-rng" id="vDay" hidden>
+      <div class="top"><label>시작일<input type="date" id="vF"></label><span>~</span><label>종료일<input type="date" id="vE"></label><b id="vLen"></b>
+        <div class="g" role="group" aria-label="빠른 기간 선택"><button type="button" data-q="p7">지난 7일</button><button type="button" data-q="p30">지난 30일</button><button type="button" data-q="n7">내일부터 예정</button><button type="button" data-q="all">전체</button></div></div>
+      <div class="bar"><div class="tr"></div><div class="fl" id="vFl"></div><div class="td" id="vTd"><span>오늘</span></div>
+        <input type="range" id="vA" min="0" step="1" aria-label="시작일 손잡이"><input type="range" id="vB" min="0" step="1" aria-label="종료일 손잡이"></div>
+      <div class="tk" id="vTk"></div>
+    </div>
+    <h2 class="hs-h" id="vT"></h2><p class="hs-sub" id="vS"></p>
+    <div class="hs-seg hs-ord"><label>정렬 기준 (많은 순)<select id="vO"></select></label><span>표의 날짜·주차·월 제목을 눌러도 정렬됩니다.</span></div>
+    <div class="hs-heat" id="vHeat"></div>
+    <div class="hs-more"><button class="pill" type="button" id="vMore">성분 더 보기</button></div>
+    <h2 class="hs-h" id="vD" tabindex="-1"></h2><p class="hs-sub" id="vDS"></p>
+    <div class="card hs-pr hs-day" id="vDP" tabindex="-1" hidden></div>
+    <details class="card hs-pr hs-day" id="vAir" hidden></details>
+    <div class="hs-two"><div class="card"><h4 id="vCT"></h4><div class="hs-leg"><span><i style="background:var(--hs-live)"></i>라이브</span><span><i style="background:var(--hs-tc)"></i>T커머스</span></div><div id="vCols"></div></div>
+    <div class="card"><h4>판매처별 방송 횟수</h4><div id="vCh"></div></div></div>
+    <div class="card hs-pr" id="vPr"></div>
+  </div>
+  <div id="hsList">
+  <div class="hs-filters" id="hsFilters"></div>
+  <p class="hs-count" id="hsCount" role="status"></p>
+  <div class="tbl-wrap hs-tbl"><table id="hsTable"></table></div>
+  <div class="hs-more"><button class="pill" type="button" id="hsMore">더 보기</button></div>
+  </div>
+</div>
+
 <footer><div class="wrap">
   <p>신제품 표의 날짜·성분·가격은 각 주차 리포트에 링크된 원문 기사 기준입니다. 검색 트렌드 출처: 네이버 데이터랩(NAVER API HUB). 검색 관심도는 판매량이 아닙니다.</p>
   <p id="builtAt"></p>
@@ -254,6 +371,7 @@ details summary{cursor:pointer;color:var(--ink-2);font-size:14px;margin-bottom:1
 <script type="application/json" id="data-reports">__REPORTS__</script>
 <script type="application/json" id="data-trend">__TREND__</script>
 <script type="application/json" id="data-deep">__DEEP__</script>
+<script type="application/json" id="data-shopping">__SHOPPING__</script>
 <script type="application/json" id="data-meta">__META__</script>
 
 <script>
@@ -270,10 +388,13 @@ details summary{cursor:pointer;color:var(--ink-2);font-size:14px;margin-bottom:1
   if(META.builtAt) document.getElementById('builtAt').textContent='마지막 갱신 '+META.builtAt;
 
   // ---------- 라우팅: #trends, #w-2026-W41, 그 외는 목록 ----------
-  var views={archive:'view-archive',report:'view-report',trends:'view-trends'}, trendsDrawn=false;
+  var views={archive:'view-archive',report:'view-report',trends:'view-trends',shopping:'view-shopping'}, trendsDrawn=false, SHOP=J('data-shopping'), shopDrawn=false;
+  document.getElementById('nav-shopping').hidden=!SHOP;
   function show(name,arg){
     Object.keys(views).forEach(function(k){document.getElementById(views[k]).hidden=k!==name});
-    document.getElementById('nav-archive').classList.toggle('on',name!=='trends');
+    document.getElementById('nav-archive').classList.toggle('on',name==='archive'||name==='report');
+    document.getElementById('nav-shopping').classList.toggle('on',name==='shopping');
+    if(name==='shopping' && !shopDrawn){ shopDrawn=true; renderShopping(); }
     document.getElementById('nav-trends').classList.toggle('on',name==='trends');
     if(name==='report') renderReport(arg);
     if(name==='trends' && !trendsDrawn){ trendsDrawn=true; renderTrends(); renderDeep(); }
@@ -282,12 +403,13 @@ details summary{cursor:pointer;color:var(--ink-2);font-size:14px;margin-bottom:1
   function route(){
     var h=location.hash.slice(1);
     if(h==='trends') return show('trends');
+    if(h==='shopping' && SHOP) return show('shopping');
     if(h.indexOf('w-')===0 && REPORTS[h.slice(2)]) return show('report',h.slice(2));
     if(h===''||h==='archive') return show('archive');
     // 리포트 안의 목차 앵커(#summary 등)는 화면을 바꾸지 않는다
   }
   function go(name,arg){
-    var h=name==='trends'?'trends':name==='report'?'w-'+arg:'archive';
+    var h=name==='trends'||name==='shopping'?name:name==='report'?'w-'+arg:'archive';
     if(location.hash.slice(1)===h) route(); else location.hash=h;
     if(location.hash.slice(1)!==h) show(name,arg); // 해시가 막힌 환경 대비
   }
@@ -437,6 +559,175 @@ details summary{cursor:pointer;color:var(--ink-2);font-size:14px;margin-bottom:1
     });
     body.innerHTML=html+'<ul class="caveat">'+d.caveats.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
     body.querySelectorAll('.mini').forEach(function(el){var ch=d.categories[+el.dataset.c].charts[+el.dataset.k];bindTips(el,ch.rows,ch.title)});
+  }
+
+  // ---------- 4. 홈쇼핑 ----------
+  // prod: [상품명, 브랜드, 주요성분, 구분, ...상품 구분자], air: [방송일, 시작, 종료, 채널, 상품, 가격, ...방송 구분자]
+  function renderShopping(){
+    var S=SHOP, $=function(i){return document.getElementById(i)}, PAGE=100, tab='viz', shown=PAGE;
+    var now=new Date(Date.now()+9*36e5).toISOString(), stamp=now.slice(0,10)+' '+now.slice(11,16);
+    var WD='일월화수목금토', wd=function(d){return WD[new Date(d+'T00:00:00Z').getUTCDay()]}, won=function(p){return p?p.toLocaleString('ko-KR')+'원':''};
+    var rows=S.air.map(function(a,ai){var p=S.prod[a[4]];return {d:a[0],s:a[1],e:a[2],ch:S.ch[a[3]],pi:a[4],nm:p[0],b:p[1],i:p[2],g:p[3],pr:a[5],t:S.live[a[3]]?'라이브':'T커머스',ii:p[2].split(/[,/+]/).map(function(x){return x.trim()}).filter(function(x,i,l){return x&&l.indexOf(x)===i}),n:a[6],u:p.slice(4).concat(a.slice(7)),next:a[0]+' '+a[1]>stamp,u2:S.link&&S.link[ai]>=0?S.urls[S.link[ai]]:''}});
+    // 상품명을 누르면 홈쇼핑모아의 상품 페이지가 새 창으로 열린다
+    function lnk(nm,u){return u?'<a class="pl" href="https://hsmoa.com/product/'+encodeURIComponent(u)+'" target="_blank" rel="noopener noreferrer">'+esc(nm)+'</a>':esc(nm)}
+    var cols=S.pcols.concat(S.acols), uniq=function(l){return l.filter(function(x,i){return x&&l.indexOf(x)===i}).sort(function(a,b){return a.localeCompare(b,'ko')})};
+    var ingr=uniq([].concat.apply([],rows.map(function(r){return r.ii})));
+    var defs=[['t','방송 유형',['라이브','T커머스']],['ch','판매처',uniq(S.ch.slice())],['g','구분',uniq(S.prod.map(function(p){return p[3]}))],['i','주요성분',ingr]].concat(cols.map(function(c,k){return ['u'+k,c,uniq(rows.map(function(r){return r.u[k]}))]}));
+    $('hsFilters').innerHTML='<label class="q">상품명·브랜드·성분 검색<input id="hs-q" type="search" placeholder="예: 콘드로이친"></label>'+defs.map(function(f){
+      return '<label>'+esc(f[1])+'<select id="hs-'+f[0]+'"><option value="">전체</option>'+f[2].map(function(v){return '<option>'+esc(v)+'</option>'}).join('')+'</select></label>'}).join('');
+    var ds=rows.map(function(r){return r.d});
+    $('hsLead').textContent=S.ch.length+'개 홈쇼핑 채널의 '+md(ds[0])+' ~ '+md(ds[ds.length-1])+' 편성입니다. 편성 확인 '+S.at+'.';
+    function match(){
+      var q=$('hs-q').value.trim().toLowerCase().replace(/\s+/g,''), f={}; defs.forEach(function(x){f[x[0]]=$('hs-'+x[0]).value});
+      return rows.filter(function(r){
+        return (!f.ch||r.ch===f.ch)&&(!f.g||r.g===f.g)&&(!f.t||r.t===f.t)&&(!f.i||r.ii.indexOf(f.i)>=0)&&cols.every(function(c,k){return !f['u'+k]||r.u[k]===f['u'+k]})&&
+          (!q||(r.nm+r.b+r.i+r.g).toLowerCase().replace(/\s+/g,'').indexOf(q)>=0)});
+    }
+    function nmc(nm,u){return '<td data-l="상품명" class="nm">'+lnk(nm,u)+'</td>'}
+    function cell(l,v,c){return '<td data-l="'+esc(l)+'"'+(c?' class="'+c+'"':'')+'>'+(v===''||v==null?'':esc(v))+'</td>'}
+    function un(l,v,c){return v==='미확인'?'<td data-l="'+l+'" class="na '+c+'">미확인</td>':cell(l,v,c)}
+    function extra(r){return cols.map(function(c,k){return cell(c,r.u[k])}).join('')}
+    // --- 성분 분석: 성분 × 일/주/월 ---
+    var V={t:'전체',u:'주',s:'지난 방송',g:'',c:cols.map(function(){return ''}),n:20,b:10,pick:'',o:'',pd:'',a:50,q:10,from:'',to:''};
+    function addD(d,k){return new Date(Date.parse(d+'T00:00:00Z')+k*864e5).toISOString().slice(0,10)}
+    function gap(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5)}
+    function mon(d){return addD(d,-((new Date(d+'T00:00:00Z').getUTCDay()+6)%7))}
+    var short=function(d){return (+d.slice(5,7))+'/'+(+d.slice(8,10))}, first=ds[0], end=ds[ds.length-1], N=gap(first,end), TD=stamp.slice(0,10);
+    function setR(a,b){a=a<first?first:a>end?end:a;b=b<first?first:b>end?end:b;if(a>b){var t=a;a=b;b=t}V.from=a;V.to=b}
+    var QK={p7:[addD(TD,-6),TD],p30:[addD(TD,-29),TD],n7:[addD(TD,1),addD(TD,7)],all:[first,end]};
+    setR(addD(TD,-6),addD(TD,7));
+    $('vA').max=$('vB').max=N; $('vF').min=$('vE').min=first; $('vF').max=$('vE').max=end;
+    $('vTd').style.left=gap(first,TD)/N*100+'%'; $('vTd').hidden=TD<first||TD>end;
+    $('vTk').innerHTML=(function(){var o=[first],m=first.slice(0,7);for(var d=0;d<=N;d++){var k=addD(first,d);if(k.slice(8)==='01'&&d/N>.12&&d/N<.9)o.push(k)}o.push(end);return o})().map(function(k,i,l){return '<span style="left:'+gap(first,k)/N*100+'%'+(i===0?';transform:none':i===l.length-1?';transform:translateX(-100%)':'')+'">'+short(k)+'</span>'}).join('');
+    function drawR(){
+      var a=gap(first,V.from),b=gap(first,V.to);
+      $('vA').value=a;$('vB').value=b;$('vA').style.zIndex=a>N/2?3:2;$('vB').style.zIndex=a>N/2?2:3;
+      $('vA').setAttribute('aria-valuetext',md(V.from));$('vB').setAttribute('aria-valuetext',md(V.to));
+      if($('vF').value!==V.from)$('vF').value=V.from; if($('vE').value!==V.to)$('vE').value=V.to;
+      $('vFl').style.left=a/N*100+'%';$('vFl').style.width=(b-a)/N*100+'%';$('vLen').textContent=(b-a+1)+'일간';
+      [].forEach.call($('vDay').querySelectorAll('[data-q]'),function(x){var q=QK[x.dataset.q],on=(q[0]<first?first:q[0])===V.from&&(q[1]>end?end:q[1])===V.to;x.className=on?'on':'';x.setAttribute('aria-pressed',on)});
+    }
+    function periods(){
+      var o=[],d;
+      if(V.u==='일') for(d=V.from;d<=V.to;d=addD(d,1)) o.push(d);
+      else rows.forEach(function(r){var k=V.u==='주'?mon(r.d):r.d.slice(0,7);if(o.indexOf(k)<0)o.push(k)});
+      return V.u==='주'?o.slice(-16):V.u==='월'?o.slice(-12):o;
+    }
+    function per(r){return V.u==='일'?r.d:V.u==='주'?mon(r.d):r.d.slice(0,7)}
+    function plab(k){return V.u==='일'?short(k)+' '+wd(k):V.u==='주'?short(k)+'~':(+k.slice(5))+'월'}
+    function pfull(k){return V.u==='일'?md(k)+' ('+wd(k)+')':V.u==='주'?md(k)+' ~ '+md(addD(k,6)):k.slice(0,4)+'년 '+(+k.slice(5))+'월'}
+    function seg(id,l,name){return '<div><span>'+name+'</span><div class="g" role="group" aria-label="'+name+'">'+l.map(function(x){return '<button type="button" data-k="'+id+'" data-v="'+x+'">'+x+'</button>'}).join('')+'</div></div>'}
+    function sel(id,name,l){return '<label>'+esc(name)+'<select data-s="'+id+'"><option value="">전체</option>'+l.map(function(v){return '<option>'+esc(v)+'</option>'}).join('')+'</select></label>'}
+    $('vSeg').innerHTML=seg('u',['일','주','월'],'기간 단위')+seg('t',['전체','라이브','T커머스'],'방송 유형')+seg('s',['지난 방송','예정','전체'],'방송 상태')+
+      sel('g','구분',defs.filter(function(x){return x[0]==='g'})[0][2])+cols.map(function(c,k){return sel('c'+k,c,uniq(rows.map(function(r){return r.u[k]})))}).join('');
+    function drawViz(){
+      [].forEach.call($('vSeg').querySelectorAll('[data-k]'),function(b){var on=V[b.dataset.k]===b.dataset.v;b.className=on?'on':'';b.setAttribute('aria-pressed',on)});
+      $('vDay').hidden=V.u!=='일'; if(V.u==='일')drawR(); $('vSeg').querySelector('[data-k="s"]').parentNode.parentNode.hidden=V.u==='일';
+      var P=periods(), in_={}; P.forEach(function(k){in_[k]=1});
+      var use=rows.filter(function(r){return r.n&&(V.t==='전체'||r.t===V.t)&&(V.u==='일'||V.s==='전체'||r.next===(V.s==='예정'))&&(!V.g||r.g===V.g)&&V.c.every(function(c,k){return !c||r.u[k]===c})&&in_[per(r)]});
+      var by={}, L=[], unk=0, blank=function(i){return {i:i,n:0,p:{},pl:{},ch:{},br:{},rs:[]}};
+      var add=function(x,r){var k=per(r);x.n++;x.rs.push(r);x.p[k]=(x.p[k]||0)+1;if(r.t==='라이브')x.pl[k]=(x.pl[k]||0)+1;x.ch[r.ch]=(x.ch[r.ch]||0)+1;
+        var q=x.br[r.b]||(x.br[r.b]={b:r.b,n:0,pr:{},ch:{}});q.n++;q.ch[r.ch]=(q.ch[r.ch]||0)+1;var w=q.pr[r.nm]||(q.pr[r.nm]={nm:r.nm,n:0,d:'',u:''});w.n++;if(r.d>w.d)w.d=r.d;if(r.u2)w.u=r.u2};
+      use.forEach(function(r){r.ii.forEach(function(i){
+        if(i==='미확인'){unk++;return}
+        var x=by[i];if(!x){x=by[i]=blank(i);L.push(x)} add(x,r)})});
+      if(V.o&&!in_[V.o])V.o=''; // 고른 날짜가 표에서 빠지면 합계순으로
+      var O=V.o; L.sort(function(a,b){return (O?(b.p[O]||0)-(a.p[O]||0):0)||b.n-a.n||a.i.localeCompare(b.i,'ko')});
+      $('vO').innerHTML='<option value="">합계</option>'+P.map(function(k){return '<option value="'+k+'"'+(k===O?' selected':'')+'>'+pfull(k)+'</option>'}).join('');
+      var top=function(x){return Object.keys(x.ch).sort(function(a,b){return x.ch[b]-x.ch[a]})};
+      if(L.length&&(!V.pick||!by[V.pick])){V.pick=L[0].i;V.pd=''}
+      if(V.pd&&!(by[V.pick]&&by[V.pick].p[V.pd]))V.pd=''; // 고른 칸이 조건에서 빠지면 전체 기간으로
+      var list=L.slice(0,V.n), all=[]; list.forEach(function(x){P.forEach(function(k){if(x.p[k])all.push(x.p[k])})}); all.sort(function(a,b){return a-b});
+      var mx=all[Math.floor(all.length*.98)]||1, today=stamp.slice(0,10);
+      $('vT').textContent='성분별 방송 횟수'; 
+      $('vS').textContent=(V.u==='일'?''+md(V.from)+' ~ '+md(V.to)+'의 지난 방송과 예정 방송을 함께 셉니다. '+(V.to>today&&V.from<=today?'점선 뒤가 내일 이후입니다. ':''):V.u==='주'?'월요일~일요일 기준입니다. ':'')+(V.u!=='일'&&P.length?md(first)+'부터의 자료라 처음과 마지막 칸은 일부 날짜만 들어 있습니다. ':'')+'성분 '+L.length+'종, 방송 '+use.length.toLocaleString()+'건'+(unk?'(성분 미확인 '+unk+'건은 표에서 제외)':'')+'. 성분이나 숫자를 누르면 아래에 자세히 나옵니다.';
+      var hx=$('vHeat').scrollLeft, hb=function(k,t){return '<button type="button" data-o="'+k+'" title="이 기준으로 많은 순 정렬">'+t+(k===O?' ▼':'')+'</button>'}, ha=function(k,c){c=(c+(k===O?' o':'')).trim();return (c?' class="'+c+'"':'')+(k===O?' aria-sort="descending"':'')};
+      $('vHeat').innerHTML=L.length?'<table><thead><tr><th class="n">성분</th><th'+ha('','')+'>'+hb('','합계')+'</th><th class="s">주 판매처</th>'+P.map(function(k){return '<th'+ha(k,V.u==='일'&&k===addD(today,1)?'f':'')+'>'+hb(k,plab(k))+'</th>'}).join('')+'</tr></thead><tbody>'+list.map(function(x){
+        return '<tr'+(x.i===V.pick?' class="on"':'')+'><td class="n"><button type="button" data-i="'+esc(x.i)+'">'+esc(x.i)+'</button></td><td><b>'+x.n+'</b></td><td class="s">'+top(x).slice(0,2).map(function(c){return esc(c)+' '+x.ch[c]}).join('<br>')+'</td>'+P.map(function(k){var v=x.p[k]||0,f=V.u==='일'&&k===addD(today,1)?' f':'';if(k===O)f+=' o';
+          return v?'<td class="h'+f+(k===V.pd&&x.i===V.pick?' c':'')+'" data-t="'+esc(x.i)+'|'+k+'" style="background:color-mix(in srgb,var(--hs-live) '+Math.round(8+Math.min(1,v/mx)*47)+'%,var(--surface))"><button type="button" data-c="'+k+'" aria-label="'+esc(x.i)+' '+pfull(k)+' '+v+'회, 방송 보기">'+v+'</button></td>':'<td class="z'+f+'">·</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>':'<p class="note" style="padding:16px">조건에 맞는 방송이 없습니다. 조건을 바꿔 보세요.</p>';
+      $('vHeat').scrollLeft=hx; $('vMore').hidden=L.length<=V.n;
+      var x=by[V.pick]; [].forEach.call(document.querySelectorAll('#vD,#vDS,#vPr,#hsViz .hs-two'),function(e){e.hidden=!x}); $('vAir').hidden=$('vDP').hidden=!x||!V.pd;
+      var y=x; if(x&&V.pd){y=blank(x.i);x.rs.forEach(function(r){if(per(r)===V.pd)add(y,r)})} 
+      if(x){
+        var live=0;P.forEach(function(k){live+=x.pl[k]||0});
+        $('vD').textContent=x.i; $('vDS').textContent='총 '+x.n+'회. 라이브 '+live+'회, T커머스 '+(x.n-live)+'회. 판매처 '+top(x).length+'곳.';
+        if(V.pd){var R=y.rs.slice().sort(function(a,b){return a.d+a.s+a.ch<b.d+b.s+b.ch?-1:1});
+          $('vAir').innerHTML='<summary>편성된 상품 '+R.length+'건 ('+pfull(V.pd)+')</summary><p>'+pfull(V.pd)+'에 편성된 '+esc(x.i)+' 방송을 시간순으로 모두 보여 줍니다.</p><div class="hs-leg"><span><i style="background:var(--hs-live)"></i>라이브</span><span><i style="background:var(--hs-tc)"></i>T커머스</span></div><table><thead><tr><th>방송 시간</th><th>판매처</th><th>브랜드</th><th>상품명</th></tr></thead><tbody>'+R.slice(0,V.a).map(function(r){
+            return '<tr><td class="c">'+(V.u==='일'?'':short(r.d)+' '+wd(r.d)+' ')+r.s+'~'+r.e+(r.next?'<em>예정</em>':'')+'</td><td class="c"><i style="background:var(--hs-'+(r.t==='라이브'?'live':'tc')+')" title="'+r.t+'"></i>'+esc(r.ch)+'</td><td class="b">'+(r.b==='미확인'?'브랜드 미확인':esc(r.b))+'</td><td>'+lnk(r.nm,r.u2)+'</td></tr>'}).join('')+'</tbody></table>'+
+            (R.length>V.a?'<div class="hs-more"><button class="pill" type="button" id="vAirM">방송 '+(R.length-V.a)+'건 더 보기</button></div>':'')}
+        $('vCT').textContent=(V.u==='일'?'일별':V.u==='주'?'주차별':'월별')+' 방송 횟수';
+        var m=Math.max.apply(null,P.map(function(k){return x.p[k]||0}))||1, step=Math.ceil(P.length/(innerWidth<760?5:8));
+        var dn=P.length>31; $('vCols').innerHTML='<div class="hs-cols'+(dn?' d':'')+(V.pd?' p':'')+'">'+P.map(function(k){var a=x.pl[k]||0,b=(x.p[k]||0)-a;return '<div'+(k===V.pd?' class="sel"':'')+' data-t="'+esc(x.i)+'|'+k+'">'+(dn&&k!==V.pd?'':a+b||'')+(b?'<i class="t" style="height:'+b/m*88+'%;background:var(--hs-tc)"></i>':'')+(a?'<i class="'+(b?'':'t')+'" style="height:'+a/m*88+'%;background:var(--hs-live)"></i>':'')+'</div>'}).join('')+'</div><div class="hs-xl'+(dn?' d':'')+'">'+P.map(function(k,i){return '<span>'+(i%step?'':V.u==='일'?short(k):plab(k))+'</span>'}).join('')+'</div>';
+        var T=top(x), cm=x.ch[T[0]];
+        $('vCh').innerHTML=T.map(function(c){return '<div class="hs-bar"><span>'+esc(c)+'</span><i style="width:'+x.ch[c]/cm*100+'%;background:var(--hs-'+(S.live[S.ch.indexOf(c)]?'live':'tc')+')"></i><b>'+x.ch[c]+'</b></div>'}).join('');
+      }
+      if(x){
+        // 브랜드마다 가장 많이 방송된 상품 1개(같으면 최근 방송). 브랜드를 모르는 상품은 맨 뒤
+        var tbl=function(y,max,id){
+          var B=Object.keys(y.br).map(function(k){return y.br[k]}).sort(function(a,b){return (a.b==='미확인')-(b.b==='미확인')||b.n-a.n||a.b.localeCompare(b.b,'ko')});
+          return '<p>브랜드 '+B.filter(function(b){return b.b!=='미확인'}).length+'곳. 브랜드마다 가장 많이 방송된 상품 1개입니다.</p><table><thead><tr><th>브랜드</th><th>상품명</th><th>브랜드 방송 횟수</th><th>주 판매처</th></tr></thead><tbody>'+B.slice(0,max).map(function(b){
+          var w=Object.keys(b.pr).map(function(k){return b.pr[k]}).sort(function(a,c){return c.n-a.n||(a.d<c.d?1:-1)})[0];
+          return '<tr><td class="b">'+(b.b==='미확인'?'브랜드 미확인':esc(b.b))+'</td><td>'+lnk(w.nm,w.u)+'</td><td class="c">'+b.n+'회</td><td class="m">'+top(b).slice(0,2).map(function(c){return esc(c)+' '+b.ch[c]}).join(' · ')+'</td></tr>'}).join('')+'</tbody></table>'+
+          (B.length>max?'<div class="hs-more"><button class="pill" type="button" id="'+id+'">브랜드 '+(B.length-max)+'곳 더 보기</button></div>':'')};
+        $('vPr').innerHTML='<h4>브랜드별 주요 상품'+(V.pd?' · 전체 기간':'')+'</h4>'+tbl(x,V.b,'vBr');
+        if(V.pd)$('vDP').innerHTML='<h4>'+esc(x.i)+' · '+pfull(V.pd)+' · '+y.n+'회</h4><button class="pill" type="button" id="vAll">닫기</button>'+tbl(y,V.q,'vBrD');
+      }
+      drawViz.by=by;
+    }
+    $('vSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.k==='u'&&V.u!==b.dataset.v)V.o=V.pd='';V[b.dataset.k]=b.dataset.v;drawViz()});
+    var raf=0; function soon(){drawR();if(!raf)raf=requestAnimationFrame(function(){raf=0;drawViz()})}
+    $('vA').addEventListener('input',function(){var v=Math.min(+this.value,gap(first,V.to));V.from=addD(first,v);soon()});
+    $('vB').addEventListener('input',function(){var v=Math.max(+this.value,gap(first,V.from));V.to=addD(first,v);soon()});
+    ['vF','vE'].forEach(function(id){$(id).addEventListener('change',function(){if(!this.value)return drawR();var a=id==='vF'?this.value:V.from,b=id==='vE'?this.value:V.to;if(a>b){a=b=this.value}setR(a,b);soon()})});
+    $('vDay').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(b){var q=QK[b.dataset.q];setR(q[0],q[1]);soon()}});
+    // 가운데 막대를 끌면 길이는 그대로 두고 기간을 옮긴다
+    $('vFl').addEventListener('pointerdown',function(e){var x0=e.clientX,a0=gap(first,V.from),len=gap(V.from,V.to),w=this.parentNode.clientWidth,el=this;el.setPointerCapture(e.pointerId);
+      function mv(ev){var a=Math.max(0,Math.min(N-len,a0+Math.round((ev.clientX-x0)/w*N)));V.from=addD(first,a);V.to=addD(first,a+len);soon()}
+      function up(){el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up)}
+      el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
+    $('vSeg').addEventListener('change',function(e){var k=e.target.dataset.s;if(!k)return;if(k==='g')V.g=e.target.value;else V.c[+k.slice(1)]=e.target.value;drawViz()});
+    // 표의 숫자나 그래프 막대를 누르면 그 날짜·주차·월의 방송만 본다
+    function cellv(i,k,stay){if(V.pick!==i)V.b=10;V.pick=i;V.pd=k;V.man=1;V.a=50;V.q=10;var h=$('vHeat').scrollLeft;drawViz();$('vHeat').scrollLeft=h;if(k&&!stay){$('vDP').scrollIntoView({behavior:'smooth',block:'start'});$('vDP').focus({preventScroll:true})}}
+    $('vCols').addEventListener('click',function(e){var t=e.target.closest('[data-t]');if(!t||!t.querySelector('i'))return;var q=t.dataset.t.split('|');hideTip();cellv(q[0],q[1]===V.pd?'':q[1])});
+    $('vDP').addEventListener('click',function(e){if(e.target.closest('#vBrD')){V.q=1e3;drawViz()}else if(e.target.closest('#vAll')){V.pd='';drawViz();$('vD').focus({preventScroll:true})}});
+    $('vAir').addEventListener('click',function(e){if(e.target.closest('#vAirM')){V.a=1e4;drawViz()}});
+    // 직접 고른 성분이 없으면 아래 상세도 새 1위를 따라간다
+    function order(k,btn){V.o=k;if(!V.man)V.pick=V.pd='';drawViz();var b=$('vHeat').querySelector('[data-o="'+V.o+'"]');if(!b)return;var h=$('vHeat'),n=h.querySelector('th.n').offsetWidth,t=b.parentNode;
+      if(btn){b.focus({preventScroll:true});if(k){var r=t.offsetLeft+t.offsetWidth-h.clientWidth;if(h.scrollLeft<r)h.scrollLeft=r;else if(h.scrollLeft>t.offsetLeft-n)h.scrollLeft=t.offsetLeft-n}return}
+      h.scrollLeft=k?t.offsetLeft-n-(h.clientWidth-n-t.offsetWidth)/2:0}
+    $('vO').addEventListener('change',function(){order(this.value)});
+    $('vMore').addEventListener('click',function(){V.n+=30;drawViz()});
+    $('vPr').addEventListener('click',function(e){if(e.target.closest('#vBr')){V.b=1e3;drawViz()}});
+    $('vHeat').addEventListener('click',function(e){var b=e.target.closest('[data-i]'),c=e.target.closest('[data-c]');if(c)return cellv(c.parentNode.dataset.t.split('|')[0],c.dataset.c);var o=e.target.closest('[data-o]');if(o)return order(o.dataset.o===V.o?'':o.dataset.o,1);if(b){V.pick=b.dataset.i;V.pd='';V.man=1;V.b=10;drawViz();$('vD').scrollIntoView({behavior:'smooth',block:'start'});$('vD').focus({preventScroll:true})}});
+    $('hsViz').addEventListener('mousemove',function(e){var t=e.target.closest('[data-t]');if(!t)return hideTip();var q=t.dataset.t.split('|'),x=drawViz.by[q[0]];if(!x)return;var n=x.p[q[1]]||0,l=x.pl[q[1]]||0;showTip('<b>'+esc(q[0])+'</b><br><span class="k">'+pfull(q[1])+'</span><br><b>'+n+'회</b> <span class="k">라이브 '+l+' · T커머스 '+(n-l)+'</span>',e.clientX,e.clientY)});
+    $('hsViz').addEventListener('mouseleave',hideTip);
+    function draw(){
+      $('hsViz').hidden=tab!=='viz'; $('hsList').hidden=tab==='viz';
+      var m=match(), nx=m.filter(function(r){return r.next}), ps=m.filter(function(r){return !r.next}).reverse(), by={}, pl=[];
+      m.forEach(function(r){var x=by[r.pi];if(!x){x=by[r.pi]={r:r,n:0,ch:[],last:'',next:'',u:''};pl.push(x)} x.n++; if(r.u2)x.u=r.u2; if(x.ch.indexOf(r.ch)<0)x.ch.push(r.ch); if(r.next){if(!x.next)x.next=r.d+' '+r.s}else x.last=r.d});
+      pl.sort(function(a,b){return b.n-a.n});
+      var L={next:nx,past:ps,prod:pl}, list=L[tab], h='', day='';
+      [].forEach.call($('hsTabs').children,function(b){b.className=b.dataset.tab===tab?'on':'';b.setAttribute('aria-pressed',b.dataset.tab===tab);if(L[b.dataset.tab])b.querySelector('b').textContent=L[b.dataset.tab].length.toLocaleString()});
+      if(tab==='viz') return drawViz();
+      var ex=cols.map(function(c){return '<th>'+esc(c)+'</th>'}).join('');
+      if(tab==='prod'){
+        h='<thead><tr><th>상품명</th><th>브랜드</th><th>판매처</th><th>주요성분</th><th>구분</th>'+ex+'<th>방송 횟수</th><th>최근 방송</th><th>다음 예정</th></tr></thead><tbody>'+
+          list.slice(0,shown).map(function(x){var r=x.r;return '<tr>'+nmc(r.nm,x.u)+un('브랜드',r.b,'br')+cell('판매처',x.ch.join(', '))+un('주요성분',r.i,'ig')+cell('구분',r.g)+extra(r)+cell('방송 횟수',x.n+'회','t')+cell('최근 방송',x.last&&md(x.last),'t')+cell('다음 예정',x.next&&md(x.next.slice(0,10))+' '+x.next.slice(11),'t')+'</tr>'}).join('');
+      }else{
+        h='<thead><tr><th>상품명</th><th>브랜드</th><th>판매처</th><th>주요성분</th><th>구분</th>'+ex+'<th>방송 시간</th><th>가격</th></tr></thead><tbody>';
+        list.slice(0,shown).forEach(function(r){
+          if(r.d!==day){day=r.d;h+='<tr class="d"><td colspan="'+(7+cols.length)+'">'+md(day)+' ('+wd(day)+')'+(day===stamp.slice(0,10)?' 오늘':'')+'</td></tr>'}
+          h+='<tr>'+nmc(r.nm,r.u2)+un('브랜드',r.b,'br')+cell('판매처',r.ch)+un('주요성분',r.i,'ig')+cell('구분',r.g)+extra(r)+cell('방송 시간',r.s+'~'+r.e,'t')+cell('가격',won(r.pr),'pr')+'</tr>'});
+      }
+      $('hsTable').innerHTML=list.length?h+'</tbody>':'<tbody><tr><td class="na">조건에 맞는 방송이 없습니다. 필터를 줄여 보세요.</td></tr></tbody>';
+      $('hsCount').textContent=(tab==='prod'?'상품 ':'방송 ')+list.length.toLocaleString()+(tab==='prod'?'개':'건')+(list.length>shown?' 중 '+shown.toLocaleString()+(tab==='prod'?'개':'건')+' 표시':'');
+      $('hsMore').hidden=list.length<=shown;
+    }
+    $('hsTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b){tab=b.dataset.tab;shown=PAGE;draw()}});
+    $('hsFilters').addEventListener('input',function(){shown=PAGE;draw()});
+    $('hsMore').addEventListener('click',function(){shown+=PAGE*2;draw()});
+    addEventListener('claude:export',function(e){if(!$('view-shopping').hidden&&e.detail&&e.detail.setRows)e.detail.setRows('#hsTable',match().map(function(r){var o={'상품명':r.nm,'브랜드':r.b,'방송 유형':r.t,'판매처':r.ch,'주요성분':r.i,'구분':r.g};cols.forEach(function(c,k){o[c]=r.u[k]});o['방송일']=r.d;o['방송 시간']=r.s+'~'+r.e;o['가격']=won(r.pr);return o}))});
+    draw();
   }
 
   route();
