@@ -3,9 +3,11 @@
 #   수집분(screen-days.json)을 엑셀에 더하고, 엑셀에서 고친 값을 읽어 시각화 시트와 페이지 데이터를 새로 만든다.
 #   새 수집분이 없어도 된다(엑셀에서 값만 고친 뒤 반영할 때도 같은 명령).
 #  - 사용자가 고친 칸과 추가한 열은 덮어쓰지 않는다. 고친 칸은 auto-values.json과 비교해 알아낸다.
+#  - 볼드로 표시한 칸은 사용자가 확정한 값이다. 규칙이 바뀌어도 그대로 두고, 같은 상품의 다른 구성과 새 상품에 가장 먼저 적용한다.
 #  - 열은 제목으로 찾으므로 순서를 바꾸거나 사이에 열을 넣어도 된다.
 #  - 표준 열이 아닌 제목은 모두 '사용자 구분자'로 보고 페이지 필터로 내보낸다.
 import json, os, re, shutil, subprocess, sys
+from difflib import SequenceMatcher
 from datetime import date, datetime, timedelta
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -13,7 +15,7 @@ from openpyxl.utils import get_column_letter as L
 from openpyxl.worksheet.datavalidation import DataValidation
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from homeshopping_rules import EXCLUDE, brand_of, clean_name, guess, split_ing, stem
+from homeshopping_rules import EXCLUDE, NOT_FOOD, brand_of, clean_name, guess, split_ing, stem
 from homeshopping_viz import build
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -68,6 +70,8 @@ GUIDE = [("홈쇼핑 건강식품 로우 데이터", 1), ("출처: 홈쇼핑트�
          ("고치는 법", 1), ("'방송' 시트의 노란 제목 열(상품명, 브랜드, 주요성분, 구분)에 바로 적으면 됩니다. 한 줄만 고쳐도 다음 갱신 때 같은 상품의 모든 방송에 적용됩니다.", 0),
          ("'상품' 시트의 노란 칸을 고치면 갱신을 기다리지 않고 바로 적용됩니다.", 0),
          ("고친 브랜드·주요성분은 구성(박스 수 등)만 다른 상품과 앞으로 새로 들어올 방송에도 이어집니다.", 0),
+         ("고친 칸을 볼드로 표시하면 확정한 값이 됩니다. 규칙이 바뀌어도 그대로 남고, 구성만 다른 상품과 새로 들어올 상품에 가장 먼저 적용됩니다. 값이 맞을 때 고치지 않고 볼드만 해도 됩니다.", 0),
+         ("볼드는 직접 표시한 상품에만 남습니다. 따라서 볼드가 아닌 칸은 아직 확인 전인 자동 값입니다. 확정을 풀려면 '상품' 시트에서 볼드를 해제하세요.", 0),
          ("성분이 여러 개면 쉼표로 나눠 적으세요. 예: 콘드로이친, MBP(유단백추출물). 각각 1회로 셉니다.", 0),
          ("'상품' 시트의 '제외'에 Y를 넣으면 횟수와 페이지에서 빠집니다.", 0),
          ("새 구분자는 '상품'이나 '방송' 시트의 맨 오른쪽에 열을 추가하면 됩니다. 값이 있는 열은 페이지에 필터로 나타납니다.", 0),
@@ -128,9 +132,9 @@ def migrate(a):
     return h
 
 
-def put(ws, r, c, v, edit=False, fmt=None):
+def put(ws, r, c, v, edit=False, fmt=None, bold=False):
     x = ws.cell(r, c, v)
-    x.font = Font(name=F, size=10)
+    x.font = Font(name=F, size=10, bold=bold)
     if edit:
         x.fill = EDIT
     if fmt:
@@ -181,6 +185,21 @@ def sync():
                 if v and not v.startswith("="):
                     edits.setdefault(pid, {})[n] = v; direct += 1
 
+    # 볼드 = 사용자가 확정한 칸. 지난번 볼드는 auto-values.json 여섯째 값에 적어 두고, '상품' 시트에서 볼드를 풀면 확정도 풀린다
+    was = {pid: set(w[5].split(",")) if len(w) > 5 and w[5] else set() for pid, w in auto.items()}
+    fixed = {pid: {n for n in P_EDIT if p.cell(r, hp[n]).font.b} for pid, r in row.items()}
+    for r in range(2, a.max_row + 1):
+        pid = a.cell(r, ha["상품번호"]).value
+        if pid in row:
+            fixed[pid] |= {n for n in LOOK if a.cell(r, ha[n]).font.b and n not in was.get(pid, ())}
+    for pid, ns in fixed.items():
+        for n in list(ns):
+            v = edits.get(pid, {}).get(n, S_(p.cell(row[pid], hp[n]).value))
+            if v in ("", "미확인") and n != "제외":
+                ns.discard(n)
+            else:
+                edits.setdefault(pid, {})[n] = v
+
     # 2) 새 상품 번호
     r, np_ = max(row.values(), default=1) + 1, 0
     raw, brands = {}, {}
@@ -197,16 +216,28 @@ def sync():
     for nm, pid in ids.items():
         raw[pid] = nm
 
-    # 3) 값 정하기: 직접 수정 > 구성만 다른 상품의 직접 수정 > 규칙 > 구성만 다른 상품의 값
+    # 3) 값 정하기: 볼드·직접 수정 > 구성만 다른 상품의 볼드 > 구성만 다른 상품의 직접 수정 > 규칙 > 구성만 다른 상품의 값
     val, src, key = {}, {}, {}
     for pid, nm in raw.items():
         w = auto.get(pid)
         b = max(brands[nm], key=brands[nm].get) if nm in brands else next((k for k in known if k in nm.replace(" ", "")), w[1] if w else "미확인")
         ing, grp, s = guess(nm, b)
-        val[pid] = {"상품명": clean_name(nm), "브랜드": b, "주요성분": ing, "구분": grp, "제외": "Y" if EXCLUDE.search(nm) and ing in ("미확인", "PDRN") else ""}
+        val[pid] = {"상품명": clean_name(nm), "브랜드": b, "주요성분": ing, "구분": grp, "제외": "Y" if NOT_FOOD.search(nm) or EXCLUDE.search(nm) and ing in ("미확인", "PDRN") else ""}
         src[pid] = s
         k = stem(nm)
         key[pid] = (b, k) if len(k) >= 5 and k not in ("다이어트유산균", "프로다이어트유산균") else None
+    # 행사 문구 때문에 이름이 조금 다른 같은 상품도 볼드 값을 따른다. 규칙이 낸 브랜드(와 그 칸의 값)가 같고 이름이 충분히 겹칠 때만, 볼드끼리 어긋나면 두지 않는다
+    def alike(x, y, part):
+        m = SequenceMatcher(None, x, y, False).find_longest_match(0, len(x), 0, len(y)).size
+        return m >= 6 and m >= part * min(len(x), len(y))
+    rule, near = {q: dict(v) for q, v in val.items()}, {}
+    for n, part in (("브랜드", .6), ("주요성분", .8), ("구분", .8)):
+        lead = [q for q in sorted(fixed) if n in fixed[q] and key.get(q)]
+        for pid in raw:
+            if key[pid] and n not in edits.get(pid, {}):
+                v = {edits[q][n] for q in lead if key[q][0] == key[pid][0] and rule[q][n] == rule[pid][n] and alike(key[q][1], key[pid][1], part)}
+                if len(v) == 1:
+                    near.setdefault(pid, {})[n] = v.pop()
     fam = {}
     for pid in sorted(raw):
         if key[pid]:
@@ -214,7 +245,7 @@ def sync():
     spread = 0
     for g in fam.values():
         for n in ("브랜드", "주요성분", "구분"):
-            ed = [edits[q][n] for q in g if n in edits.get(q, {})]
+            ed = [edits[q][n] for q in g if n in fixed.get(q, ())] or [edits[q][n] for q in g if n in edits.get(q, {})]
             ok = [val[q][n] for q in g if val[q][n] not in ("미확인", "기타")]
             for q in g:
                 if ed:
@@ -222,24 +253,31 @@ def sync():
                         spread += val[q][n] != ed[-1]
                         val[q][n] = ed[-1]
                         if n == "주요성분":
-                            src[q] = "직접 수정(구성만 다른 상품)"
+                            src[q] = "직접 확정·수정한 같은 상품의 값"
                 elif ok and val[q][n] == "미확인" and len(set(ok)) == 1:
                     val[q][n] = ok[0]
                     if n == "주요성분":
                         src[q] = "구성만 다른 상품의 값"
+    for pid, d in near.items():
+        for n, v in d.items():
+            if val[pid][n] == rule[pid][n] and v != val[pid][n]:
+                val[pid][n] = v; spread += 1
+                if n == "주요성분":
+                    src[pid] = "직접 확정·수정한 같은 상품의 값"
     out = {}
     cc = L(ha["상품번호"])
     for pid, rr in row.items():
         if pid not in raw:
             continue
-        out[pid] = [val[pid][n] for n in P_EDIT]
+        bf = fixed.get(pid, set())
+        out[pid] = [val[pid][n] for n in P_EDIT] + [",".join(n for n in P_EDIT if n in bf)]
         for n, v in edits.get(pid, {}).items():
             val[pid][n] = v
             if n == "주요성분":
-                src[pid] = "직접 수정"
+                src[pid] = "직접 확정(볼드)" if n in bf else "직접 수정"
         isnew = not p.cell(rr, hp["상품번호"]).value
         for n in P_EDIT:
-            put(p, rr, hp[n], val[pid][n] or None, True)
+            put(p, rr, hp[n], val[pid][n] or None, True, bold=n in bf)
         put(p, rr, hp["성분 근거"], src[pid] or None)
         put(p, rr, hp["방송횟수"], f"=COUNTIF('방송'!${cc}:${cc},{L(hp['상품번호'])}{rr})")
         if isnew:
@@ -280,7 +318,7 @@ def sync():
         put(a, rr, ha["상태"], CANCEL if off else state(rr))
         put(a, rr, ha["방송 유형"], "라이브" if k[2] in LIVE else "T커머스" if k[2] in CH.values() else "확인 필요")
         for n in LOOK:
-            put(a, rr, ha[n], f'=IFERROR({ref(n, rr)}&"","")')
+            put(a, rr, ha[n], f'=IFERROR({ref(n, rr)}&"","")', bold=n in fixed.get(pid, ()))
         slot = (k[0], k[1], k[2], val[pid]["브랜드"], ",".join(sorted(split_ing(val[pid]["주요성분"])))) if pid in val else k
         one = 0 if off or slot in seen else 1
         if not off and val.get(pid, {}).get("제외", "").upper() != "Y":
@@ -314,6 +352,8 @@ def sync():
     recalc()
     unk = [q for q in val if val[q]["주요성분"] == "미확인" and val[q]["제외"].upper() != "Y"]
     print(f"엑셀: 상품 {last}개(새로 {np_}), 방송 {len(lines)}건(새로 {len(fresh)}), 취소·변경 {gone}건, 성분 {len(cnt)}종, 성분 미확인 상품 {len(unk)}개")
+    nob = [q for q in val if val[q]["브랜드"] == "미확인" and val[q]["제외"].upper() != "Y"]
+    print(f"볼드로 확정한 칸 {sum(map(len, fixed.values()))}개(상품 {sum(1 for v in fixed.values() if v)}개), 브랜드 미확인 상품 {len(nob)}개")
     print(f"직접 수정한 상품 {len(edits)}개(방송 시트에 적은 칸 {direct}개), 구성만 다른 상품에 이어 적용 {spread}칸 → {XLSX}")
 
 
