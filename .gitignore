@@ -4,3 +4,5 @@ node_modules/
 artifact/dist/
 
 data/homeshopping/
+data/mfds-filings.json
+artifact/draft/

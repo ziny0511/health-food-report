@@ -37,6 +37,25 @@ const deep = latestFile("deep-dive-");
 // 홈쇼핑 편성: 엑셀에서 만든 데이터가 이 PC에 있을 때만 넣는다(원본 엑셀은 저장소에 올리지 않는다)
 const shopping = existsSync(join(dataDir, "homeshopping", "page-data.json")) ? JSON.parse(read("data/homeshopping/page-data.json")) : null;
 
+// 식약처 신고 제품: 이름을 번호로 바꿔 줄이고, 제품명이 같은 홈쇼핑 상품을 잇는다
+const plain = (s) => s.replace(/\([^)]*\)|[^0-9A-Za-z가-힣]/g, "").toLowerCase();
+const COMMON = /프로폴리스|젖산|액상|마시는|마그네슘|비타민|미네랄|멀티|올인원|루테인|지아잔틴|아스타잔틴|오메가3?|rtg|알티지|초임계|식물성|프로바이오틱스|유산균|리포좀|스피드샷|트리플샷|플러스|영양제|미니|프리미엄|다이어트|콘드로이친|콜라겐|밀크씨슬|보스웰리아|비오틴|스프레이|코엔자임|q10|맥스|뮤코다당|단백|포스파티딜세린|파워|그린|\d+iu|iu|[a-e]\d*|\d+|프로|골드|활력/gi;
+function packFilings(f, shop) {
+  const t = [], at = new Map(), ix = (s) => { if (!at.has(s)) { at.set(s, t.length); t.push(s); } return at.get(s); };
+  const air = new Map(), names = (shop?.prod ?? []).map((p) => plain(p[0]));
+  for (const a of shop?.air ?? []) air.set(a[4], [...(air.get(a[4]) ?? []), a[0]]);
+  const rows = f.rows.map((r) => {
+    const row = [r.d, r.n, ix(r.c), ix(r.s), r.g.map(ix), r.i.map(ix), r.v.map(ix), r.sp.map((z) => ix(`${z.no}|${z.nm}`)), r.x ?? 0], n = plain(r.n);
+    if (!r.x && n.length >= 5 && n.replace(COMMON, "").length >= 2) { // 흔한 말로만 된 이름은 엉뚱한 상품과 이어지므로 뺀다
+      const hit = names.map((x, k) => (x.includes(n) && air.has(k) ? k : -1)).filter((k) => k >= 0), days = hit.flatMap((k) => air.get(k)).sort();
+      if (hit.length) row.push([shop.prod[hit[0]][1], days[0], days.length]);
+    }
+    return row;
+  });
+  return { at: f.fetchedAt, t, rows };
+}
+const filings = existsSync(join(dataDir, "mfds-filings.json")) ? packFilings(JSON.parse(read("data/mfds-filings.json")), shopping) : null;
+
 const builtAt = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace("T", " ") + " KST";
 const out = read("artifact/template.html")
   .replace("__WEEKS__", () => embed(weeks))
@@ -44,6 +63,7 @@ const out = read("artifact/template.html")
   .replace("__TREND__", () => embed(trend))
   .replace("__DEEP__", () => embed(deep))
   .replace("__SHOPPING__", () => embed(shopping))
+  .replace("__FILINGS__", () => embed(filings))
   .replace("__META__", () => embed({ builtAt }));
 
 mkdirSync(join(ROOT, "artifact", "dist"), { recursive: true });

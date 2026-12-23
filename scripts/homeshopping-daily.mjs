@@ -1,5 +1,5 @@
 // 홈쇼핑 편성 매일 갱신 (윈도우 작업 스케줄러가 실행한다. Claude 없이 돈다)
-//   수집 → 엑셀 반영 → 숫자 점검 → 페이지 만들기 → OneDrive 복사 → GitHub 올리기
+//   수집 → 엑셀 반영 → 숫자 점검 → 식약처 신고 받기 → 페이지 만들기 → OneDrive 복사 → GitHub 올리기
 // 사용법: node scripts/homeshopping-daily.mjs [--force]
 //   오늘 이미 끝냈으면 바로 끝난다(--force: 다시 한다). 실패하면 다음 시간에 못 한 단계부터 다시 한다.
 // 기록: data/homeshopping/daily.log   상태: data/homeshopping/daily-state.json
@@ -92,6 +92,8 @@ try {
       n = check(json(PAGE), old && JSON.parse(old), skip > (st.skip ?? 39));
       st.skip = skip;
     } catch (e) { if (old) writeFileSync(PAGE, old); throw e; } // 이상한 값이 다른 작업에 쓰이지 않게 되돌린다
+    // 신고 자료는 못 받아도 지난 자료로 페이지를 만들고, 다음 날 21일 전부터 다시 받아 메운다
+    try { log(run("식약처 신고 받기", process.execPath, ["scripts/mfds-filings.mjs"], 6)); } catch (e) { log("참고: " + e.message); }
     run("페이지 만들기", process.execPath, ["scripts/build-artifact.mjs"], 2);
     const dist = join(ROOT, "artifact", "dist"), f = readdirSync(dist).filter((x) => /^health-food-weekly-\d{4}-W\d\d\.html$/.test(x)).sort().pop();
     if (existsSync(ONEDRIVE)) copyFileSync(join(dist, f), join(ONEDRIVE, f)); else log("참고: OneDrive 폴더가 없어 복사하지 않음");

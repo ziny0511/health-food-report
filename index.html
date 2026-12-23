@@ -59,12 +59,13 @@ h1{font-size:clamp(28px,4.5vw,40px);line-height:1.25;letter-spacing:-.02em;margi
 .tag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--surface-2);color:var(--ink-2)}
 .empty{color:var(--ink-3);font-size:14px;padding:16px 0}
 footer{margin-top:56px;padding:28px 0 48px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+@media(max-width:480px){header.top .wrap{height:auto;flex-wrap:wrap;gap:6px;padding-top:10px;padding-bottom:10px} header.top .brand{flex:1 0 100%} header.top .pill,header.top .theme-btn{font-size:12px;padding:4px 9px} header.top .theme-btn{margin-right:2px!important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="./">건기식 <span>위클리</span></a>
-  <span><a class="theme-btn" href="trends.html" style="margin-right:6px">검색 트렌드</a><a class="theme-btn" href="homeshopping.html#shopping" style="margin-right:6px">홈쇼핑</a><button class="theme-btn" id="themeBtn" type="button">테마 전환</button></span>
+  <span><a class="theme-btn" href="trends.html" style="margin-right:6px">검색 트렌드</a><a class="theme-btn" href="homeshopping.html#filing" style="margin-right:6px">신고 제품</a><a class="theme-btn" href="homeshopping.html#shopping" style="margin-right:6px">홈쇼핑</a><button class="theme-btn" id="themeBtn" type="button">테마 전환</button></span>
 </div></header>
 
 <main class="wrap">

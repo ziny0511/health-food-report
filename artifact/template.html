@@ -256,6 +256,66 @@ a.pl{color:inherit;text-decoration:underline;text-decoration-color:var(--ref);te
   .div-row,.div-axis{--lw:64px} .navr .pill{padding:4px 10px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* 식약처 신고 제품 */
+#view-filing section{padding:32px 0 4px}
+#view-filing h2{margin:0 0 4px}
+#view-filing .sub{color:var(--ink-2);font-size:14px;margin:0 0 14px}
+#view-filing .fl-wk{display:flex;gap:8px;align-items:flex-end;margin-top:18px}
+#view-filing .fl-wk .pill{height:42px;min-width:44px;font-size:16px}
+#view-filing .pill:disabled{opacity:.35;cursor:default}
+#view-filing .fl-l{display:grid;gap:4px;font-size:13px;color:var(--ink-2)}
+#view-filing .fl-l select,#view-filing .fl-l input{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;height:42px;padding:0 12px;min-width:0}
+#view-filing .fl-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#view-filing .fl-two h4{margin:0 0 8px;font-size:15px}
+#view-filing .fl-b{display:grid;grid-template-columns:172px minmax(0,1fr) 34px 92px;gap:10px;align-items:center;width:100%;padding:5px 6px;font:inherit;font-size:14px;color:var(--ink);background:none;border:0;border-radius:8px;text-align:left;cursor:pointer}
+#view-filing .fl-b:hover,#view-filing .fl-b.on{background:var(--surface-2)}
+#view-filing .fl-b.on span:first-child{font-weight:700}
+#view-filing .fl-b .tr{position:relative;height:14px}
+#view-filing .fl-b .tr i{position:absolute;left:0;top:0;height:14px;border-radius:0 4px 4px 0;background:#257de0}
+#view-filing .fl-b .tr u{position:absolute;top:-3px;width:2px;height:20px;background:var(--ink)}
+#view-filing .fl-b b,#view-filing .fl-b em{font-variant-numeric:tabular-nums;text-align:right;font-style:normal}
+#view-filing .fl-b em{font-size:13px;color:var(--ink-2)}
+#view-filing .fl-two .fl-b{grid-template-columns:150px minmax(0,1fr) 30px 78px}
+#view-filing .fl-t table{min-width:0;width:100%}
+#view-filing .fl-t .nm{font-weight:600}
+#view-filing .fl-t td{vertical-align:top}
+#view-filing .fl-t .d{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+#view-filing .fl-t .g{color:var(--ink-2)}
+#view-filing .fl-new{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+#view-filing .fl-f{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:10px}
+#view-filing .fl-f .q{flex:1 1 240px}
+#view-filing .fl-c{height:42px;display:flex;gap:6px;align-items:center;font-size:14px;color:var(--ink-2)}
+#view-filing .fl-n{font-size:14px;color:var(--ink-2);margin:12px 0 8px}
+#view-filing .fl-m{text-align:center;margin:16px 0}
+#view-filing .fl-m .pill{padding:10px 22px;font-size:14px}
+#view-filing .fl-src{font-size:13px;color:var(--ink-2);margin:28px 0 48px}
+@media(max-width:760px){#view-filing .fl-two{grid-template-columns:1fr}
+#view-filing .fl-b,#view-filing .fl-two .fl-b{grid-template-columns:118px minmax(0,1fr) 28px 66px;gap:8px;font-size:13px}
+#view-filing .fl-t thead{display:none}
+#view-filing .fl-t table,#view-filing .fl-t tbody{display:block}
+#view-filing .fl-t tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}
+#view-filing .fl-t td{display:block;border:0;padding:1px 0}
+#view-filing .fl-t td:empty{display:none}
+#view-filing .kpis{grid-template-columns:1fr 1fr}}
+#view-filing .fl-wk{flex-wrap:wrap}
+#view-filing .fl-u{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:3px;height:42px;box-sizing:border-box}
+#view-filing .fl-u button{font:inherit;font-size:14px;border:0;background:none;color:var(--ink-2);border-radius:999px;padding:0 16px;cursor:pointer;white-space:nowrap}
+#view-filing .fl-u button.on{background:var(--ink);color:var(--bg)}
+#view-filing #fl-tk{margin-bottom:12px}
+#view-filing .fl-h table{min-width:0;width:100%;border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums}
+#view-filing .fl-h th,#view-filing .fl-h td{padding:0;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+#view-filing .fl-h th:first-child{position:sticky;left:0;z-index:1;background:var(--surface);text-align:left;padding:8px 14px;font-size:14px;color:var(--ink);font-weight:600}
+#view-filing .fl-h thead th{padding:8px 6px;background:var(--surface-2)}
+#view-filing .fl-h thead th:first-child{background:var(--surface-2);font-size:12px;color:var(--ink-2)}
+#view-filing .fl-h td button{font:inherit;color:var(--ink);background:none;border:0;width:100%;min-width:46px;height:38px;cursor:pointer}
+#view-filing .fl-h td button:hover{outline:2px solid var(--ink);outline-offset:-2px}
+#view-filing .fl-h thead th.on{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 #257de0}
+#view-filing .fl-h .sum{font-weight:700;padding:0 10px}
+@media(max-width:760px){#view-filing .fl-u button{padding:0 12px}
+#view-filing .fl-h th:first-child{max-width:112px;white-space:normal;padding:8px 10px;font-size:13px}
+#view-filing .fl-l select{max-width:236px}}
+#view-filing .fl-h td,#view-filing .fl-h th{vertical-align:middle!important}
+@media(max-width:480px){#view-filing .fl-b,#view-filing .fl-two .fl-b{grid-template-columns:112px minmax(0,1fr) 28px} #view-filing .fl-b em{display:none} #view-filing .fl-wk{display:grid;grid-template-columns:44px minmax(0,1fr) 44px} #view-filing .fl-wk .fl-u{grid-column:1/-1;justify-self:start} #view-filing .fl-wk .fl-l select{width:100%;max-width:none} #view-filing .card{padding:16px 14px}}
 </style>
 
 <header class="top"><div class="wrap">
@@ -263,6 +323,7 @@ a.pl{color:inherit;text-decoration:underline;text-decoration-color:var(--ref);te
   <nav class="navr" aria-label="화면 전환">
     <button class="pill" type="button" data-go="archive" id="nav-archive">주간 리포트</button>
     <button class="pill" type="button" data-go="trends" id="nav-trends">검색 트렌드</button>
+    <button class="pill" type="button" data-go="filing" id="nav-filing" hidden>신고 제품</button>
     <button class="pill" type="button" data-go="shopping" id="nav-shopping" hidden>홈쇼핑</button>
   </nav>
 </div></header>
@@ -360,6 +421,20 @@ a.pl{color:inherit;text-decoration:underline;text-decoration-color:var(--ref);te
   </div>
 </div>
 
+<!-- 5. 식약처 신고 제품 -->
+<div class="view wrap" id="view-filing" hidden>
+<div class="hero"><h1>식약처 신고 제품</h1>
+<p class="lead">제조사가 식약처에 신고한 건강기능식품입니다. 보통 출시보다 앞서지만, 기존 제품의 재신고도 섞여 있어 모두 신제품은 아닙니다.</p>
+<div class="fl-wk"><div class="fl-u" role="group" aria-label="보는 단위"><button type="button" data-u="w">주</button><button type="button" data-u="m">월</button></div><button class="pill" id="fl-pv" aria-label="이전 기간">←</button><label class="fl-l">기간<select id="fl-wk"></select></label><button class="pill" id="fl-nx" aria-label="다음 기간">→</button></div>
+<div class="kpis" id="fl-kp"></div></div>
+<section><h2>어떤 기능성이 많이 신고됐나</h2><p class="sub" id="fl-gS"></p><div class="card" id="fl-gB"></div></section>
+<section><h2 id="fl-tH"></h2><p class="sub" id="fl-tS"></p><div class="fl-u" id="fl-tk" role="group" aria-label="추이 항목"><button type="button" data-k="g">기능성</button><button type="button" data-k="i">기능성 원료</button><button type="button" data-k="v">비타민·미네랄</button></div><div class="tbl-wrap fl-h"><table id="fl-tT"></table></div><div class="fl-m"><button class="pill" type="button" id="fl-tm">항목 더 보기</button></div></section>
+<section><h2>많이 쓰인 원료</h2><p class="sub">원료를 누르면 아래 목록이 그 원료로 좁혀집니다. 부원료로만 들어간 제품은 세지 않습니다.</p><div class="fl-two"><div class="card"><h4>기능성 원료</h4><div id="fl-iB"></div></div><div class="card"><h4>비타민·미네랄</h4><div id="fl-vB"></div></div></div></section>
+<section><h2>개별인정 원료를 쓴 제품</h2><p class="sub">식약처가 업체별로 따로 인정한 원료라 차별화 제품을 먼저 볼 때 좋습니다. "첫 신고"는 2026년 이후 처음 나온 원료입니다.</p><div class="tbl-wrap fl-t"><table id="fl-sT"></table></div></section>
+<section id="fl-hsec"><h2>신고 뒤 홈쇼핑에 나온 제품</h2><p class="sub">신고 제품명이 홈쇼핑 상품명에 그대로 들어 있는 경우입니다. 전체 기간 기준이며, 홈쇼핑 편성은 9월 23일부터 모은 자료라 그 전 방송은 알 수 없습니다.</p><div class="tbl-wrap fl-t"><table id="fl-hT"></table></div><div class="fl-m"><button class="pill" type="button" id="fl-hm">더 보기</button></div></section>
+<section><h2 id="fl-lH" tabindex="-1">신고 목록</h2><div class="fl-f"><label class="fl-l q">제품명·업체·원료 검색<input id="fl-q" type="search" placeholder="예: 콘드로이친"></label><label class="fl-l">기능성<select id="fl-fg"></select></label><label class="fl-l">제형<select id="fl-fs"></select></label><label class="fl-c"><input type="checkbox" id="fl-fx"> 수출용 포함</label></div><p class="fl-n" id="fl-cn" role="status"></p><div class="tbl-wrap fl-t"><table id="fl-lT"></table></div><div class="fl-m"><button class="pill" id="fl-mo">더 보기</button></div></section>
+<p class="fl-src" id="fl-src"></p></div>
+
 <footer><div class="wrap">
   <p>신제품 표의 날짜·성분·가격은 각 주차 리포트에 링크된 원문 기사 기준입니다. 검색 트렌드 출처: 네이버 데이터랩(NAVER API HUB). 검색 관심도는 판매량이 아닙니다.</p>
   <p id="builtAt"></p>
@@ -372,6 +447,7 @@ a.pl{color:inherit;text-decoration:underline;text-decoration-color:var(--ref);te
 <script type="application/json" id="data-trend">__TREND__</script>
 <script type="application/json" id="data-deep">__DEEP__</script>
 <script type="application/json" id="data-shopping">__SHOPPING__</script>
+<script type="application/json" id="data-filings">__FILINGS__</script>
 <script type="application/json" id="data-meta">__META__</script>
 
 <script>
@@ -388,12 +464,15 @@ a.pl{color:inherit;text-decoration:underline;text-decoration-color:var(--ref);te
   if(META.builtAt) document.getElementById('builtAt').textContent='마지막 갱신 '+META.builtAt;
 
   // ---------- 라우팅: #trends, #w-2026-W41, 그 외는 목록 ----------
-  var views={archive:'view-archive',report:'view-report',trends:'view-trends',shopping:'view-shopping'}, trendsDrawn=false, SHOP=J('data-shopping'), shopDrawn=false;
+  var views={archive:'view-archive',report:'view-report',trends:'view-trends',shopping:'view-shopping',filing:'view-filing'}, trendsDrawn=false, SHOP=J('data-shopping'), shopDrawn=false, FIL=J('data-filings'), filDrawn=false;
+  document.getElementById('nav-filing').hidden=!FIL;
   document.getElementById('nav-shopping').hidden=!SHOP;
   function show(name,arg){
     Object.keys(views).forEach(function(k){document.getElementById(views[k]).hidden=k!==name});
     document.getElementById('nav-archive').classList.toggle('on',name==='archive'||name==='report');
     document.getElementById('nav-shopping').classList.toggle('on',name==='shopping');
+    document.getElementById('nav-filing').classList.toggle('on',name==='filing');
+    if(name==='filing' && !filDrawn){ filDrawn=true; renderFiling(); }
     if(name==='shopping' && !shopDrawn){ shopDrawn=true; renderShopping(); }
     document.getElementById('nav-trends').classList.toggle('on',name==='trends');
     if(name==='report') renderReport(arg);
@@ -403,13 +482,14 @@ a.pl{color:inherit;text-decoration:underline;text-decoration-color:var(--ref);te
   function route(){
     var h=location.hash.slice(1);
     if(h==='trends') return show('trends');
+    if(h==='filing' && FIL) return show('filing');
     if(h==='shopping' && SHOP) return show('shopping');
     if(h.indexOf('w-')===0 && REPORTS[h.slice(2)]) return show('report',h.slice(2));
     if(h===''||h==='archive') return show('archive');
     // 리포트 안의 목차 앵커(#summary 등)는 화면을 바꾸지 않는다
   }
   function go(name,arg){
-    var h=name==='trends'||name==='shopping'?name:name==='report'?'w-'+arg:'archive';
+    var h=name==='trends'||name==='shopping'||name==='filing'?name:name==='report'?'w-'+arg:'archive';
     if(location.hash.slice(1)===h) route(); else location.hash=h;
     if(location.hash.slice(1)!==h) show(name,arg); // 해시가 막힌 환경 대비
   }
@@ -728,6 +808,57 @@ a.pl{color:inherit;text-decoration:underline;text-decoration-color:var(--ref);te
     $('hsMore').addEventListener('click',function(){shown+=PAGE*2;draw()});
     addEventListener('claude:export',function(e){if(!$('view-shopping').hidden&&e.detail&&e.detail.setRows)e.detail.setRows('#hsTable',match().map(function(r){var o={'상품명':r.nm,'브랜드':r.b,'방송 유형':r.t,'판매처':r.ch,'주요성분':r.i,'구분':r.g};cols.forEach(function(c,k){o[c]=r.u[k]});o['방송일']=r.d;o['방송 시간']=r.s+'~'+r.e;o['가격']=won(r.pr);return o}))});
     draw();
+  }
+
+  // ---------- 5. 식약처 신고 제품 ----------
+  // t: 이름표, rows: [신고일, 제품명, 제조사, 제형, 기능성[], 원료[], 비타민·미네랄[], 개별인정('번호|이름')[], 수출용, [홈쇼핑 브랜드, 첫 방송, 횟수]] (이름은 t의 번호)
+  function renderFiling(){
+    var D=FIL,T=D.t,R=D.rows.map(function(a){var f=function(l){return l.map(function(i){return T[i]})};return {d:a[0],n:a[1],c:T[a[2]],s:T[a[3]],g:f(a[4]),i:f(a[5]),v:f(a[6]),sp:f(a[7]).map(function(z){var p=z.indexOf('|');return {no:z.slice(0,p),nm:z.slice(p+1)}}),x:a[8],hs:a[9]}}),$=function(i){return document.getElementById('fl-'+i)},V=document.getElementById('view-filing');
+    function add(d,k){return new Date(Date.parse(d)+k*864e5).toISOString().slice(0,10)} function mon(d){return add(d,-((new Date(d).getUTCDay()+6)%7))} function sd(d){return (+d.slice(5,7))+'/'+(+d.slice(8))}
+    function wno(m){var t=add(m,3),y=t.slice(0,4);return Math.floor((Date.parse(t)-Date.parse(y+'-01-01'))/6048e5)+1}
+    var U='w',B={w:{},m:{}},by,W,full,first={},TK='g',TN=12,HN=10;R.forEach(function(r){[['w',mon(r.d)],['m',r.d.slice(0,7)]].forEach(function(z){if(z[1]>='2026'||z[0]==='w')(B[z[0]][z[1]]=B[z[0]][z[1]]||[]).push(r)});r.sp.forEach(function(s){if(!first[s.no]||r.d<first[s.no])first[s.no]=r.d})});
+    var last=R[0].d,cur;function eom(m){return new Date(Date.UTC(+m.slice(0,4),+m.slice(5,7),0)).toISOString().slice(0,10)}
+    function lab(m,s){return U==='w'?(s?sd(m):wno(m)+'주차 · '+md(m)+' ~ '+md(add(m,6))):(s?(+m.slice(5))+'월':m.slice(0,4)+'년 '+(+m.slice(5))+'월')}
+    function per(r){return U==='w'?mon(r.d):r.d.slice(0,7)}
+    function unit(u){var keep=cur&&(u==='m'?add(cur,3).slice(0,7):null);U=u;by=B[u];W=Object.keys(by).sort().reverse();full=W.filter(function(m){return (u==='w'?add(m,4):eom(m))<=last});cur=keep&&by[keep]&&full.indexOf(keep)>=0?keep:full[0];
+     $('wk').innerHTML=W.map(function(m){return '<option value="'+m+'">'+lab(m)+(full.indexOf(m)<0?' (집계 중)':'')+'</option>'}).join('');V.querySelectorAll('[data-u]').forEach(function(b){b.classList.toggle('on',b.dataset.u===u);b.setAttribute('aria-pressed',b.dataset.u===u)})}
+    var pick=null,shown=40;
+    function dom(l){return l.filter(function(r){return !r.x})}
+    function prev4(){return W.filter(function(m){return m<cur}).slice(0,U==='w'?4:3)}
+    function cnt(l,k){var c={};l.forEach(function(r){r[k].forEach(function(t){c[t]=(c[t]||0)+1})});return c}
+    function bars(id,k,n){var L=dom(by[cur]),c=cnt(L,k),p=prev4(),a={};p.forEach(function(m){var x=cnt(dom(by[m]),k);for(var t in x)a[t]=(a[t]||0)+x[t]/p.length});
+     var o=Object.keys(c).sort(function(x,y){return c[y]-c[x]||(a[y]||0)-(a[x]||0)}).slice(0,n),mx=Math.max.apply(0,o.map(function(t){return Math.max(c[t],a[t]||0)}).concat(1));
+     $(id).innerHTML=o.map(function(t){var v=a[t]||0,on=pick&&pick[0]===k&&pick[1]===t;return '<button type="button" class="fl-b'+(on?' on':'')+'" aria-pressed="'+!!on+'" data-k="'+k+'" data-t="'+esc(t)+'"><span>'+esc(t)+'</span><span class="tr"><i style="width:'+c[t]/mx*100+'%"></i>'+(p.length?'<u style="left:'+v/mx*100+'%"></u>':'')+'</span><b>'+c[t]+'</b><em>'+(p.length?'평균 '+v.toFixed(1):'')+'</em></button>'}).join('')||'<p class="sub">해당 신고가 없습니다.</p>'}
+    function tag(r){return esc(r.g.length?r.g.join(', '):r.v.length?'비타민·미네랄':'분류 안 됨')}
+    function draw(){
+     var L=by[cur],K=dom(L),p=prev4(),pv=p[0]&&dom(by[p[0]]).length,sp=K.filter(function(r){return r.sp.length}),part=full.indexOf(cur)<0,nw={};
+     sp.forEach(function(r){r.sp.forEach(function(s){if((U==='w'?mon(first[s.no]):first[s.no].slice(0,7))===cur)nw[s.no]=1})});
+     $('wk').value=cur;$('pv').disabled=W.indexOf(cur)===W.length-1;$('nx').disabled=W.indexOf(cur)===0;
+     $('kp').innerHTML=[[K.length+'건',part?'국내용 신고 ('+sd(last)+'까지)':'국내용 신고'+(pv?' ('+(U==='w'?'전주':'전달')+' '+pv+'건)':'')],[new Set(K.map(function(r){return r.c.replace(/\s*(제?\d+공장|\S+공장|F\d)$/,'')})).size+'곳','신고한 제조사'],[sp.length+'건','개별인정 원료를 쓴 제품'],[L.length-K.length+'건','전량 수출용 (집계에서 뺌)']].map(function(x){return '<div class="kpi"><div class="v">'+x[0]+'</div><div class="l">'+x[1]+'</div></div>'}).join('');
+     $('gS').textContent='막대는 '+lab(cur)+' 신고 건수'+(p.length?', 세로선은 앞선 '+p.length+(U==='w'?'주':'개월')+' 평균':'')+'입니다. 한 제품이 여러 기능성에 들 수 있습니다.';
+     trend();bars('gB','g',12);bars('iB','i',12);bars('vB','v',12);
+     $('sT').innerHTML='<thead><tr><th>신고일</th><th>제품명</th><th>제조사</th><th>기능성</th><th>개별인정 원료</th></tr></thead><tbody>'+sp.map(function(r){return '<tr><td class="d">'+sd(r.d)+'</td><td class="nm">'+esc(r.n)+'</td><td>'+esc(r.c)+'</td><td class="g">'+tag(r)+'</td><td>'+r.sp.map(function(s){return esc(s.nm)+' <span class="g">제'+s.no+'호</span>'+(nw[s.no]?'<span class="fl-new">첫 신고</span>':'')}).join('<br>')+'</td></tr>'}).join('')+'</tbody>';
+     list()}
+    function trend(){var P=W.slice().reverse();var e=Math.max(W.length-W.indexOf(cur),12);P=P.slice(Math.max(0,e-12),e);
+     var C={},tot={};P.forEach(function(m){C[m]=cnt(dom(by[m]),TK);for(var t in C[m])tot[t]=(tot[t]||0)+C[m][t]});var o=Object.keys(tot).sort(function(a,b){return tot[b]-tot[a]}),mx=1;$('tm').hidden=o.length<=TN;o=o.slice(0,TN);
+     $('tH').textContent=(U==='w'?'주별':'월별')+' 추이';$('tS').textContent='숫자를 누르면 그 '+(U==='w'?'주':'달')+'의 해당 제품이 아래 목록에 나옵니다. 색은 같은 줄 안에서 많을수록 진합니다.'+(P.some(function(m){return full.indexOf(m)<0})?' *는 아직 집계 중입니다.':'');
+     V.querySelectorAll('#fl-tk button').forEach(function(b){b.classList.toggle('on',b.dataset.k===TK);b.setAttribute('aria-pressed',b.dataset.k===TK)});
+     $('tT').innerHTML='<thead><tr><th>'+{g:'기능성',i:'원료',v:'성분'}[TK]+'</th>'+P.map(function(m){return '<th'+(m===cur?' class="on"':'')+'>'+lab(m,1)+(full.indexOf(m)<0?'*':'')+'</th>'}).join('')+'<th>합계</th></tr></thead><tbody><tr><th>전체 신고</th>'+P.map(function(m){return '<td>'+dom(by[m]).length+'</td>'}).join('')+'<td class="sum">'+P.reduce(function(s,m){return s+dom(by[m]).length},0)+'</td></tr>'+o.map(function(t){var x=Math.max.apply(0,P.map(function(m){return C[m][t]||0}));return '<tr><th>'+esc(t)+'</th>'+P.map(function(m){var v=C[m][t]||0;return v?'<td style="background:color-mix(in srgb,#257de0 '+Math.round(4+v/x*44)+'%,var(--surface))"><button type="button" data-h="'+m+'" data-t="'+esc(t)+'" aria-label="'+esc(t)+' '+lab(m)+' '+v+'건">'+v+'</button></td>':'<td></td>'}).join('')+'<td class="sum">'+tot[t]+'</td></tr>'}).join('')+'</tbody>';var bx=$('tT').parentNode,on=bx.querySelector('th.on');bx.scrollLeft=on?Math.max(0,on.offsetLeft+on.offsetWidth*2-bx.clientWidth):0}
+    function list(){var q=$('q').value.trim().toLowerCase().replace(/\s/g,''),g=$('fg').value,s=$('fs').value,x=$('fx').checked,all=!!q;
+     var L=(q?R:by[cur]).filter(function(r){return (x||!r.x)&&(!g||(g==='비타민·미네랄'?!r.g.length&&r.v.length:r.g.indexOf(g)>=0))&&(!s||r.s===s)&&(!pick||r[pick[0]].indexOf(pick[1])>=0)&&(!q||(r.n+r.c+r.i.join()+r.v.join()+r.sp.map(function(z){return z.nm}).join()).toLowerCase().replace(/\s/g,'').indexOf(q)>=0)});
+     $('cn').innerHTML=(q?'전체 기간에서 ':lab(cur)+' ')+L.length+'건'+(pick?' · '+esc(pick[1])+' <button class="pill" id="fl-cl">선택 해제</button>':'');
+     $('lT').innerHTML='<thead><tr><th>신고일</th><th>제품명</th><th>제조사</th><th>기능성</th><th>주요 원료</th><th>제형</th></tr></thead><tbody>'+L.slice(0,shown).map(function(r){var i=r.sp.map(function(z){return z.nm}).concat(r.i.filter(function(t){return !r.sp.some(function(z){return z.nm.indexOf(t.split(/[·(]/)[0])>=0})})),v=r.v;return '<tr><td class="d">'+sd(r.d)+'</td><td class="nm">'+esc(r.n)+'</td><td>'+esc(r.c)+'</td><td class="g">'+tag(r)+'</td><td>'+esc(i.length?i.join(', '):v.length>4?v.slice(0,4).join(', ')+' 외 '+(v.length-4):v.join(', '))+'</td><td class="d">'+esc(r.s)+'</td></tr>'}).join('')+'</tbody>';
+     $('mo').hidden=L.length<=shown;$('mo').textContent='더 보기 ('+(L.length-shown)+'건 남음)'}
+    var tg=Object.keys(cnt(R,'g')).sort();$('fg').innerHTML='<option value="">전체</option>'+tg.concat('비타민·미네랄').map(function(t){return '<option>'+t+'</option>'}).join('');
+    $('fs').innerHTML='<option value="">전체</option>'+Array.from(new Set(R.map(function(r){return r.s}))).map(function(t){return '<option>'+t+'</option>'}).join('');
+    var H=R.filter(function(r){return r.hs&&r.hs[1]>=r.d&&(r.d>='2026-09-23'||r.hs[1]>='2026-10-23')}).sort(function(a,b){return a.hs[1]<b.hs[1]?1:-1}),today=D.at.slice(0,10);
+    function hs(){$('hm').hidden=H.length<=HN;$('hT').innerHTML='<thead><tr><th>제품명</th><th>홈쇼핑 브랜드</th><th>제조사</th><th>신고일</th><th>확인된 첫 방송</th><th>걸린 기간</th></tr></thead><tbody>'+H.slice(0,HN).map(function(r){return '<tr><td class="nm">'+esc(r.n)+'</td><td>'+esc(r.hs[0])+'</td><td>'+esc(r.c)+'</td><td class="d">신고 '+sd(r.d)+'</td><td class="d">방송 '+sd(r.hs[1])+(r.hs[1]>today?' 예정':'')+'</td><td class="d">'+Math.round((Date.parse(r.hs[1])-Date.parse(r.d))/864e5)+'일</td></tr>'}).join('')+'</tbody>'}
+    hs();$('hm').onclick=function(){HN=999;hs()};
+    $('src').textContent='자료: 식품의약품안전처 식품안전나라 품목제조신고. '+D.at+'에 받음. 기능성과 원료는 신고 문구를 보고 자동으로 나눈 것입니다.';
+    function mv(k){cur=W[W.indexOf(cur)+k];pick=null;shown=40;draw()} $('pv').onclick=function(){mv(1)};$('nx').onclick=function(){mv(-1)};$('wk').onchange=function(){cur=this.value;pick=null;shown=40;draw()};
+    ['q','fg','fs','fx'].forEach(function(i){$(i).addEventListener('input',function(){shown=40;list()})});$('mo').onclick=function(){shown+=40;list()};
+    V.addEventListener('click',function(e){var b=e.target.closest('.fl-b');if(b){var same=pick&&pick[0]===b.dataset.k&&pick[1]===b.dataset.t;pick=same?null:[b.dataset.k,b.dataset.t];shown=40;draw();if(!same)$('lH').scrollIntoView({behavior:'smooth'})}else if(b=e.target.closest('[data-h]')){cur=b.dataset.h;pick=[TK,b.dataset.t];shown=40;$('q').value='';$('fg').value='';$('fs').value='';draw();$('lH').scrollIntoView({behavior:'smooth'})}else if(b=e.target.closest('[data-u]')){if(b.dataset.u!==U){unit(b.dataset.u);pick=null;shown=40;draw()}}else if(b=e.target.closest('#fl-tk button')){TK=b.dataset.k;TN=12;trend()}else if(e.target.id==='fl-tm'){TN=99;trend()}else if(e.target.id==='fl-cl'){pick=null;draw()}});
+    unit('w');draw();
   }
 
   route();
