@@ -209,6 +209,7 @@ KNOWN = [
     (r"락티스컷", "유산균(CAB701)", "체지방·다이어트", "제품 라벨 https://hsmoa.com/product/bshop_72587403"),
     (r"조인트웍스", "유산균(LB-P12)", "관절·뼈", "제품 라벨 https://hsmoa.com/product/nsmall_36386018"),
     (r"위스트로", "황해쑥추출분말", "위 건강", "https://www.fintechtimes.co.kr/mobile/article.html?no=58858"),
+    (r"캡슐레이션\s*효소", "곡물 발효효소(파로)", "효소", "제품 라벨 https://hsmoa.com/product/hmall_2260454043"),
     (r"말피기", "발효식초", "건강즙·청·분말", "발사믹 식초, https://hsmoa.com/product/cjmall_2095283764"),
 ]
 
